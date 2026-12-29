@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-post-training",
+ "q": "Who are you really talking to when you use ChatGPT?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "It's not a person and it's not some genius machine either. It's more like a copycat of the folks who were hired to write sample replies. And those folks had a big rulebook from OpenAI, so you're sort of hearing the company's rules through them."
+  },
+  {
+   "kind": "wrong",
+   "text": "You are talking to a live search system. When you press enter, it looks through the internet, compares what different sources say and ranks them by quality. The answer is a summary of that research, written in a style that the company has laid down in its instructions.",
+   "error": "ChatGPT's answer is the result of live research on the internet, when it is an imitation of human labelers."
+  },
+  {
+   "kind": "partial",
+   "text": "You are talking to a statistical imitation of people. Human labelers wrote lots of example conversations with good answers, and the model was trained to copy the way they respond. So it is a kind of simulation of those people and not a magical intelligence.",
+   "missing": "the labelers followed the company's instructions"
+  }
+ ]
+}

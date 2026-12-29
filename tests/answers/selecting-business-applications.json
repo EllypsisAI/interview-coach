@@ -1,0 +1,20 @@
+{
+ "id": "selecting-business-applications",
+ "q": "Would you use generative AI to make a company's sales forecast?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Nah, not as my first pick. Predicting next quarter's sales from past numbers is something ordinary forecasting tools have done for ages, and they do it fine. Why pay a lot more for a big language model when the simple one costs next to nothing?"
+  },
+  {
+   "kind": "wrong",
+   "text": "Yes, that would be my first choice. A forecast means creating new numbers about the future, and creating new content is exactly what generative AI is made for. The older forecasting models can only describe past sales, so they aren't really suited to this task.",
+   "error": "Claims generative AI is the natural choice because older models can't forecast; established models already do this well and more cheaply."
+  },
+  {
+   "kind": "partial",
+   "text": "I'd say usually not. Forecasting sales is a well-known problem, and there are already models built to predict numbers from past data. Generative AI is mainly known for producing things like text, so I'd go with one of the established forecasting models instead.",
+   "missing": "Those models are much cheaper"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI oral coach</title>
+<meta name="claude:search" content="A practice examiner for an oral exam about AI. It asks questions one at a time, from easy to hard, listens to typed or dictated answers and then gives feedback with the right wording and a link to the video minute to review. Looks like a green exam table covered in question slips. Also: mock interview, quiz, oral exam trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--table:light-dark(#0c6a4f,#07382b);--deep:light-dark(#095540,#052a20);--slip:light-dark(#fffdf7,#efe9db);--ink:#13221c;--soft:#56665f;--on:#f4fbf7;--red:#c22f1d;--half:#8a5a00;--ok:#0a6b45}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--table);color:var(--on);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px;max-width:62ch}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:10px 18px;border:2px solid currentColor;border-radius:4px;background:none;font-weight:600;cursor:pointer}
+button.main{background:var(--slip);color:var(--ink);border-color:var(--slip)}
+.card button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+[hidden]{display:none!important}
+.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-top:26px}
+.slips button{min-height:92px;padding:12px;text-align:left;border:0;border-radius:2px;background:var(--deep);color:var(--on);display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.slips button.done{background:var(--slip);color:var(--ink);box-shadow:3px 4px 0 var(--deep)}
+.slips button:nth-child(3n+1).done{transform:rotate(-1deg)}.slips button:nth-child(4n+2).done{transform:rotate(1.2deg)}
+.slips small{font-size:14px;font-weight:800}
+.right{color:var(--ok)}.partial{color:var(--half)}.wrong{color:var(--red)}
+.card{background:var(--slip);color:var(--ink);padding:clamp(20px,4vw,44px);border-radius:2px;box-shadow:6px 8px 0 var(--deep);margin-bottom:22px}
+.card .top{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:15px;margin-bottom:16px}
+.card h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin-bottom:22px}
+textarea{width:100%;min-height:150px;padding:14px;border:2px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);resize:vertical}
+.card a{color:inherit;font-weight:600}
+.said{border-top:1px solid #c9c3b2;padding-top:12px;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.big{font-size:20px}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px;max-width:66ch}
+dialog{border:0;padding:0;background:none;width:min(720px,94vw);max-height:90vh}
+dialog .card{margin:0;box-shadow:none}
+dialog::backdrop{background:#021a13cc}
+.note{font-size:15px;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main>
+<section id="home">
+  <h1>Take a seat at the table</h1>
+  <p id="intro">Answer out loud, as you will in the real exam. You get no hints on the way. Feedback comes at the end.</p>
+  <div class="row"><button class="main" id="full" disabled>Start 5-minute interview</button><button id="quick" disabled>Two quick questions</button></div>
+  <p class="note" id="status" role="status">Laying out the questions…</p>
+  <div class="slips" id="slips"></div>
+</section>
+<section id="ask" hidden>
+  <div class="card">
+    <div class="top"><span id="count"></span><span id="clock"></span></div>
+    <h1 id="q" tabindex="-1"></h1>
+    <label for="a">Your answer</label>
+    <textarea id="a" autocomplete="off"></textarea>
+    <div class="row"><button class="main" id="next">Give answer</button><button id="mic" hidden>Dictate</button><button id="hear" hidden>Hear the question</button><button id="dunno">I don't know</button></div>
+    <p class="note" id="micnote" role="status"></p>
+  </div>
+  <button id="stop">Stop and get feedback</button>
+</section>
+<section id="result" hidden>
+  <h1 id="score" tabindex="-1"></h1>
+  <p id="savenote" class="note" role="status"></p>
+  <div class="card" id="summary"></div>
+  <div id="each"></div>
+  <div class="row"><button class="main" id="again">Back to the table</button><button id="copy">Copy transcript</button></div>
+</section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="card"><h2 id="dt"></h2><div id="db"></div>
+<div class="row"><button class="main" id="drill">Practise this topic</button><button id="close">Close</button></div></div></dialog>
+<script src="grade.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), LIMIT=300, WORD={right:'Right',partial:'Half right',wrong:'Wrong'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inClaude=!!window.claude;                       // on the public site there is no window.claude
+const use=n=>inClaude?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const sampleP=use('sample'), dbP=use('db'), userP=use('user');
+let bank=null, last={}, S=null, tick=null, mic=null, tts=null, listening=false, topicOpen=null;
+
+const secs=c=>c.split(':').reduce((s,p)=>s*60+ +p,0);
+const link=(t,c)=>`https://www.youtube.com/watch?v=${t.video}&t=${secs(c)}s`;
+const T=id=>bank.topics.find(t=>t.id===id), Q=x=>T(x.t).questions[x.i];
+const show=v=>{for(const s of['home','ask','result'])$(s).hidden=s!==v;scrollTo(0,0)};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* which questions: up to half weak topics, then untried ones, then the oldest right ones */
+function pick(levels,topics){
+  const v=t=>last[t.id]?.verdict, weak=shuffle(topics.filter(t=>v(t)==='wrong'||v(t)==='partial')), fresh=shuffle(topics.filter(t=>!last[t.id])),
+    rest=topics.filter(t=>v(t)==='right').sort((a,b)=>last[a.id].when-last[b.id].when), h=Math.ceil(levels.length/2);
+  const order=shuffle([...weak.slice(0,h),...fresh,...rest,...weak.slice(h)].slice(0,levels.length)), out=[];
+  levels.forEach((l,n)=>{const t=order[n%order.length], free=t.questions.map((q,i)=>i).filter(i=>!out.some(o=>o.t===t.id&&o.i===i));
+    if(!free.length)return;
+    const cost=i=>Math.abs(t.questions[i].level-l)*2+(last[t.id]?.asked?.has(t.questions[i].q)?1:0);
+    out.push({t:t.id,i:free.sort((a,b)=>cost(a)-cost(b))[0]})});
+  return out.sort((a,b)=>Q(a).level-Q(b).level);
+}
+
+function home(){
+  const n=bank.topics.length, ok=bank.topics.filter(t=>last[t.id]?.verdict==='right').length, tried=Object.keys(last).length;
+  $('status').textContent=!inClaude?'':tried?`${ok} of ${n} topics right last time, ${tried-ok} to work on, ${n-tried} not tried.`:`${n} topics. None tried yet.`;
+  $('slips').innerHTML=bank.topics.map(t=>{const r=last[t.id]?.verdict;return `<button data-t="${esc(t.id)}" class="${r?'done':''}"><span>${esc(t.topic)}</span><small class="${r||''}">${r?WORD[r]:''}</small></button>`}).join('');
+  show('home');
+}
+function begin(levels,topics,timed){S={plan:pick(levels,topics),n:0,ans:[],start:Date.now(),timed};ask()}
+function ask(){
+  const x=S.plan[S.n];$('count').textContent=`Question ${S.n+1} of ${S.plan.length}`;$('q').textContent=Q(x).q;$('a').value=S.draft||'';S.draft='';
+  $('next').textContent='Give answer';$('micnote').textContent='';show('ask');$('q').focus({preventScroll:true});clock();clearInterval(tick);tick=setInterval(clock,1000);
+}
+function clock(){if(!S.timed){$('clock').textContent='';return}const l=Math.round(LIMIT-(Date.now()-S.start)/1000);$('clock').textContent=l>0?`${l/60|0}:${String(l%60).padStart(2,'0')} left`:'Time is up. Finish this answer.'}
+
+async function grade(x,answer){
+  const t=T(x.t), q=Q(x);
+  if(!answer.trim())return{verdict:'wrong',good:'',fix:'You did not answer this one.',say:q.answer,missing:q.must.map((_,i)=>i+1)};
+  let g;
+  if(inClaude){const s=await sampleP;if(!s)throw{code:'not_granted'};g=await s.json(gradePrompt(bank.rules,t,q,answer),{cache:false})}
+  else{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:x.t,question:x.i,answer})});if(!r.ok)throw{code:'upstream_error'};g=await r.json()}
+  if(!WORD[g?.verdict])throw{code:'invalid_json'};
+  return g;
+}
+const start=(a)=>{a.err='';a.p=grade(a.x,a.text).then(g=>{a.g=g},e=>{a.err=e?.code||'error'})};
+async function answer(text){
+  if(listening)await stopMic();
+  if(text===undefined)text=$('a').value;
+  if(!text.trim()&&$('next').textContent==='Give answer'&&text!==null&&document.activeElement===$('next')){$('micnote').textContent='Say or type something first, or choose "I don\'t know".';return}
+  const a={x:S.plan[S.n],text:text.trim()};S.ans.push(a);start(a);S.n++;
+  if(S.n>=S.plan.length||(S.timed&&Date.now()-S.start>LIMIT*1000))finish();else ask();
+}
+async function finish(){
+  clearInterval(tick);tts?.stop?.();if(!S.ans.length){S=null;return home()}
+  S.end??=Date.now();S.done=true;show('result');$('summary').hidden=true;$('each').innerHTML='';$('savenote').textContent='';
+  $('score').textContent='The examiner is marking your answers…';
+  await Promise.all(S.ans.map(a=>a.p));results();
+}
+function results(){
+  const A=S.ans, c=v=>A.filter(a=>a.g?.verdict===v), bad=c('wrong').filter(a=>a.text), gaps=[...c('wrong').filter(a=>!a.text),...c('partial')], fail=A.filter(a=>!a.g);
+  $('score').textContent=[[c('right'),'right'],[c('partial'),'half right'],[c('wrong'),'wrong']].filter(([l])=>l.length).map(([l,w])=>l.length+' '+w).join(', ')||'Not marked';
+  const li=(l,f)=>l.length?`<ul>${l.map(a=>`<li>${f(a)}</li>`).join('')}</ul>`:'', weak=[...c('wrong'),...c('partial')], good=A.filter(a=>a.g?.good);
+  $('summary').innerHTML=(fail.length?`<h2>Not marked</h2><p>${fail.length===A.length?why(fail[0].err):`${fail.length} answer${fail.length>1?'s were':' was'} not marked. `+why(fail[0].err)}</p><button id="retry">Try marking again</button><p></p>`:'')
+    +(good.length?`<h2>Strengths</h2>${li(good,a=>esc(a.g.good))}`:'')
+    +(bad.length?`<h2>Incorrect answers</h2>${li(bad,a=>`<b>${esc(T(a.x.t).topic)}:</b> ${esc(a.g.fix)}`)}`:'')
+    +(gaps.length?`<h2>Knowledge gaps</h2>${li(gaps,a=>`<b>${esc(T(a.x.t).topic)}:</b> ${esc(a.g.fix)}`)}`:'')
+    +(weak.length?`<h2>Review these</h2>${li(weak,a=>vid(a))}`:fail.length?'':'<p class="big">Nothing to review from this round. Take another.</p>');
+  $('summary').hidden=false;
+  $('each').innerHTML=A.map((a,n)=>`<div class="card"><div class="top"><span>Question ${n+1}</span><b class="${a.g?.verdict||''}">${a.g?WORD[a.g.verdict]:'Not marked'}</b></div><h2>${esc(Q(a.x).q)}</h2>`
+    +(a.g?`<p class="big">${a.g.verdict==='right'?'A full answer: ':'You could say: '}${esc(a.g.say)}</p>`:'')+`<p>${vid(a)}</p><p class="said">You said: ${esc(a.text||'(nothing)')}</p></div>`).join('');
+  $('retry')?.addEventListener('click',()=>{fail.forEach(start);finish()});
+  $('score').focus({preventScroll:true});if(!fail.length)save();
+}
+const vid=a=>{const t=T(a.x.t),c=Q(a.x).t;return `<a href="${esc(link(t,c))}" target="_blank" rel="noopener">${esc(t.title)}, from ${esc(c)}</a>`};
+const why=c=>({not_granted:'Claude needs your permission to mark answers. Reload the page and choose Allow.',sampling_disabled:'Claude is not available for this account.',rate_limited:'Too many requests right now, or your Claude limit is reached. Wait a little.',session_expired:'Sign in to Claude again.'}[c]||'The examiner did not answer. Your answers are still here.');
+
+const store=async()=>{const[db,u]=await Promise.all([dbP,userP]);if(!db||!u)return null;const id=await u.id();return id?{db,path:'data/users/'+id}:null};
+const learn=s=>{for(const r of s.items||[]){const o=last[r.topic],asked=o?.asked||new Set();asked.add(r.q);last[r.topic]=!o||s.when>=o.when?{verdict:r.verdict,when:s.when,asked}:{...o,asked}}};
+async function save(){
+  if(S.saved)return;S.saved=true;
+  const doc={when:S.end,seconds:Math.round((S.end-S.start)/1000),items:S.ans.map(a=>({topic:a.x.t,q:Q(a.x).q,answer:a.text,verdict:a.g.verdict,fix:String(a.g.fix||''),say:String(a.g.say||'')}))};
+  learn(doc);if(!inClaude)return;
+  try{const st=await store();if(!st)throw 0;await st.db.doc(st.path+'/s'+doc.when).set(doc);$('savenote').textContent='Saved. The next interview starts with your weak topics.'}
+  catch{S.saved=false;$('savenote').textContent='This round could not be saved. Copy the transcript if you want to keep it.'}
+}
+async function loadPast(){
+  const st=await store();if(!st)return false;
+  const snap=await st.db.collection(st.path).get();
+  snap.docs.map(d=>d.data()).filter(d=>d?.items).sort((a,b)=>a.when-b.when).forEach(learn);return true;
+}
+function transcript(){
+  const d=new Date(S.start);
+  return `# Interview, ${d.toLocaleString('en-GB',{dateStyle:'long',timeStyle:'short'})}\n\nLength: ${((S.end-S.start)/60000).toFixed(1)} minutes. Result: ${$('score').textContent}.\n\n`+S.ans.map((a,n)=>`## ${n+1}. ${Q(a.x).q}\n\n**Answer:** ${a.text||'(no answer)'}\n\n**Verdict:** ${a.g?WORD[a.g.verdict]:'Not marked'}. ${[a.g?.good,a.g?.fix].filter(Boolean).join(' ')}\n\n**You could say:** ${a.g?.say||''}\n\n**Review:** ${link(T(a.x.t),Q(a.x).t)}\n`).join('\n');
+}
+function openTopic(id){
+  const t=topicOpen=T(id), at=c=>`<a href="${esc(link(t,c))}" target="_blank" rel="noopener">${esc(c)}</a>`;
+  $('dt').textContent=t.topic;$('db').innerHTML=`<p>From ${esc(t.title)}</p><ul>${t.points.map(p=>`<li>${esc(p.text)} ${at(p.t)}</li>`).join('')}</ul><h2>Easy to get wrong</h2><ul>${t.mistakes.map(m=>`<li><b class="wrong">Not:</b> ${esc(m.wrong)} <b class="right">But:</b> ${esc(m.right)} ${at(m.t)}</li>`).join('')}</ul>`;
+  $('dlg').showModal();$('dlg').scrollTop=0;
+}
+/* speech */
+async function stopMic(){listening=false;$('mic').textContent='Dictate';try{await mic.stop()}catch{}}
+use('dictation').then(d=>{if(!d)return;mic=d;$('mic').hidden=false;let base='';
+  d.onPartial(({text})=>{if(listening)$('a').value=(base+' '+text).trim()});
+  d.onFinal(({text})=>{base=(base+' '+text).trim();$('a').value=base});
+  d.onState(({state})=>{listening=state==='listening';$('mic').textContent=listening?'Stop dictating':'Dictate'});
+  $('mic').onclick=()=>{if(listening)return stopMic();tts?.stop?.();base=$('a').value.trim();d.start().catch(e=>{$('micnote').textContent=e?.code==='not_granted'?'Dictation is off. Type your answer instead.':'Dictation did not start. Try again or type.'})}});
+use('tts').then(t=>{if(!t)return;tts=t;$('hear').hidden=false;$('hear').onclick=()=>t.speak($('q').textContent,{language:'en'}).catch(e=>{if(e?.code==='not_granted')$('hear').hidden=true})});
+
+$('full').onclick=()=>begin([1,1,2,2,3,3],bank.topics,true);
+$('quick').onclick=()=>begin([1,3],bank.topics,false);
+$('drill').onclick=()=>{$('dlg').close();begin([1,2,3,3],[topicOpen],false)};
+$('close').onclick=()=>$('dlg').close();
+$('slips').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openTopic(b.dataset.t)};
+$('next').onclick=()=>answer();$('dunno').onclick=()=>answer('');
+$('stop').onclick=async()=>{if(listening)await stopMic();if($('a').value.trim()){const a={x:S.plan[S.n],text:$('a').value.trim()};S.ans.push(a);start(a)}finish()};
+$('again').onclick=()=>{S=null;home()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(transcript());$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy'}setTimeout(()=>$('copy').textContent='Copy transcript',2000)};
+
+const boot=async d=>{
+  try{bank=await(await fetch('bank.json')).json()}catch{$('status').textContent='The questions did not load. Reload the page.';return}
+  if(!inClaude){$('full').hidden=true;$('quick').className='main';$('quick').textContent='Start interview';$('intro').textContent='You get two questions about AI, one at a time. Answer in your own words. Feedback comes after the second.'}
+  home();
+  if(inClaude){$('status').textContent='Fetching your earlier results…';const ok=await Promise.race([loadPast().catch(()=>false),new Promise(r=>setTimeout(r,10000,false))]);
+    if($('home').hidden===false)home();if(!ok)$('status').textContent='Your earlier results did not load. You can still practise.'}
+  $('full').disabled=$('quick').disabled=false;
+  if(d?.S?.plan&&!S){S=d.S;S.ans.forEach(a=>{if(a.g)a.p=Promise.resolve();else start(a)});S.done?finish():ask()}
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S?{S:{...S,draft:$('a').value,ans:S.ans.map(({x,text,g})=>({x,text,g}))}}:{});
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

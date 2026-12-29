@@ -1,0 +1,20 @@
+{
+ "id": "mcp-and-apis",
+ "q": "How does MCP differ from a traditional API for an AI agent?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "With MCP everything talks the same language, so once your agent speaks it, it can plug into any server. And it can just go, hey, what have you got? and get a list back. Normal APIs are all a bit different, and somebody has to code each one in."
+  },
+  {
+   "kind": "wrong",
+   "text": "MCP gives the agent one common way to talk to every server, while each API has its own format. The other difference is that an MCP connection is fixed in advance. If a server adds a function, a developer must update the agent by hand, whereas a REST API announces new functions automatically.",
+   "error": "It reverses discovery: MCP lets the agent discover functions while running, and traditional APIs usually need a developer to update the client."
+  },
+  {
+   "kind": "partial",
+   "text": "The big thing is that MCP is standardised. Every server follows the same pattern, no matter if it's a database or an email system. With ordinary APIs, each one has its own addresses, formats and login, so you may have to build a separate connection for each.",
+   "missing": "With MCP the agent can discover what is available while running"
+  }
+ ]
+}

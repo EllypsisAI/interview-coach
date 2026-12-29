@@ -1,0 +1,20 @@
+{
+ "id": "embeddings",
+ "q": "How do contextual embeddings differ from traditional word embeddings?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "With the old kind, you look the word up and you get the same numbers no matter where it came from. The newer kind, from transformers, checks the rest of the sentence first. So 'bank' next to 'deposit' and 'bank' next to 'river' come out as two different things."
+  },
+  {
+   "kind": "wrong",
+   "text": "Contextual embeddings are trained on more text and have more dimensions, so each word's vector is more precise. Every word still gets one vector, which stays the same in all sentences, but it now contains more nuance. Traditional embeddings such as word2vec are simply the smaller and older version.",
+   "error": "Says a contextual embedding stays the same in all sentences, when it changes with the context."
+  },
+  {
+   "kind": "partial",
+   "text": "Contextual embeddings come from transformer models and look at the words around the word. If I write about putting money in the bank, the word gets other numbers than if I sit on the bank of a river. That helps the model catch the right meaning.",
+   "missing": "traditional embeddings give each word one fixed vector"
+  }
+ ]
+}

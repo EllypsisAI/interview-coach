@@ -1,0 +1,20 @@
+{
+ "id": "context-windows",
+ "q": "Why can a chatbot forget what you said at the start of a long chat?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "It's only got so much room in its head. Everything you both write goes in there, and once it's full, the oldest stuff drops off the edge. So it honestly can't see your first message any more, and it'll just try to work it out from what's left."
+  },
+  {
+   "kind": "wrong",
+   "text": "Every new message slightly changes the model's internal weights, so the chat is a kind of ongoing training. After many messages, the newer ones overwrite what it learned from the first ones. That is why details from the start fade, and why starting a new chat resets the model.",
+   "error": "Says chatting changes the model's weights, when the early messages have simply fallen outside the context window."
+  },
+  {
+   "kind": "partial",
+   "text": "A chatbot has a working memory with a fixed size, and it is counted in tokens, not words. It is not only your messages that use that space, because hidden instructions and attached files count too. So in a long chat the model is more likely to get things wrong.",
+   "missing": "the earliest messages fall outside it and are no longer seen"
+  }
+ ]
+}

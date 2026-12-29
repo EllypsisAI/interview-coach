@@ -1,0 +1,20 @@
+{
+ "id": "reasoning-models",
+ "q": "Should a firm use a reasoning model to sort thousands of simple receipts?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "I wouldn't. Reading a taxi receipt and putting it under travel isn't a puzzle, there's nothing to think hard about. And you'd be paying for all that thinking every single time, thousands of times, and waiting for it too. A small, fast model does the job."
+  },
+  {
+   "kind": "wrong",
+   "text": "Yes, I would. The thinking was all paid for when the model was trained, so running it on a receipt costs the same and takes the same time as a regular model. That means the firm gets the stronger model for free, even across thousands of receipts.",
+   "error": "Claims reasoning adds no cost or time when the model is used; in fact each extra thinking step costs computing power and time."
+  },
+  {
+   "kind": "partial",
+   "text": "I'd say no, because sorting a receipt is an easy, one-step job. You look at the shop and the item and pick a category. Reasoning models are good at problems with many steps, like debugging or planning, and a receipt just isn't that kind of problem.",
+   "missing": "The extra cost or waiting time adds up, so a regular or smaller model fits better"
+  }
+ ]
+}

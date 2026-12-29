@@ -1,0 +1,20 @@
+{
+ "id": "benchmarks",
+ "q": "How would you benchmark three models for sorting invoices into accounts?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "I'd grab a couple of hundred old invoices that our bookkeeper has already posted, so we know where they belong. Then every model gets that exact same pile, and I check what percentage each one put in the right place. Highest percentage looks best."
+  },
+  {
+   "kind": "wrong",
+   "text": "I'd take old invoices where we already know the right account and split them into three different piles, one for each model. Then I'd work out the percentage each model got right. Using a separate pile for each model is what makes the comparison fair.",
+   "error": "Claims each model should get different invoices for a fair comparison; all models must be tested on the same ones."
+  },
+  {
+   "kind": "partial",
+   "text": "I'd pick a few hundred invoices and send the same ones through all three models, so nobody gets an easier batch. Then I'd use one measure for all of them, turn it into a score from zero to a hundred, and compare the three scores.",
+   "missing": "Use sample invoices whose correct accounts are already known"
+  }
+ ]
+}

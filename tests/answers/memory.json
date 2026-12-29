@@ -1,0 +1,20 @@
+{
+ "id": "memory",
+ "q": "What is the difference between semantic and episodic memory in an AI agent?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Semantic is the stuff that's just true in general, like our VAT rules or how we name accounts. Episodic is more like a diary: last month this client's file broke, and here's what sorted it. So one is what it knows, the other is what it's been through."
+  },
+  {
+   "kind": "wrong",
+   "text": "Semantic memory is what the agent has experienced, such as an earlier session where it fixed an error for a client. Episodic memory is the general knowledge, meaning the facts, rules and conventions that apply every time. An agent that learns from past work is therefore using its semantic memory.",
+   "error": "It swaps the two types: semantic is general knowledge and episodic is past experience."
+  },
+  {
+   "kind": "partial",
+   "text": "Semantic memory is the agent's general knowledge. It's where you keep facts, company rules and conventions, and it can be as simple as a text file the agent reads each time it starts. Episodic memory is another type, and it's the hardest one to get right.",
+   "missing": "Episodic memory holds past interactions or experiences"
+  }
+ ]
+}

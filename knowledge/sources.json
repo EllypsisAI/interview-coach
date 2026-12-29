@@ -1,0 +1,152 @@
+[
+ {
+  "id": "karpathy",
+  "topic": "How ChatGPT-like models are built",
+  "title": "Deep Dive into LLMs like ChatGPT",
+  "video": "7xTGNNLPyMI"
+ },
+ {
+  "id": "how-llms-work",
+  "topic": "How LLMs work",
+  "title": "How Large Language Models Work",
+  "video": "5sLYAQS9sWQ"
+ },
+ {
+  "id": "ai-machine-learning-and-generative-ai",
+  "topic": "AI, machine learning and generative AI",
+  "title": "AI, Machine Learning, Deep Learning and Generative AI Explained",
+  "video": "qYNweeDHiyU"
+ },
+ {
+  "id": "transformers",
+  "topic": "Transformers",
+  "title": "What are Transformers?",
+  "video": "ZXiruGOCn9s"
+ },
+ {
+  "id": "context-windows",
+  "topic": "Context windows",
+  "title": "What is a Context Window? Unlocking LLM Secrets",
+  "video": "-QVoIxEpFkM"
+ },
+ {
+  "id": "hallucinations",
+  "topic": "Hallucinations",
+  "title": "Why Large Language Models Hallucinate",
+  "video": "cfqtFvWOfg0"
+ },
+ {
+  "id": "probabilistic-versus-deterministic-outcomes",
+  "topic": "Probabilistic versus deterministic outcomes",
+  "title": "AI Agents vs Business Rules: Which Should Make Decisions?",
+  "video": "i1ZmNUbRGD4"
+ },
+ {
+  "id": "embeddings",
+  "topic": "Embeddings",
+  "title": "What are Word Embeddings?",
+  "video": "wgfSDrqYMJ4"
+ },
+ {
+  "id": "vector-databases",
+  "topic": "Vector databases",
+  "title": "What is a Vector Database?",
+  "video": "t9IDoenf-lo"
+ },
+ {
+  "id": "retrieval-augmented-generation-rag",
+  "topic": "Retrieval-augmented generation (RAG)",
+  "title": "What is Retrieval-Augmented Generation?",
+  "video": "T-D1OfcDW1M"
+ },
+ {
+  "id": "prompt-versus-context-engineering",
+  "topic": "Prompt versus context engineering",
+  "title": "Context Engineering vs. Prompt Engineering",
+  "video": "vD0E3EUb8-8"
+ },
+ {
+  "id": "tool-calling",
+  "topic": "Tool calling",
+  "title": "What is Tool Calling? Connecting LLMs to Your Data",
+  "video": "h8gMhXYAv1k"
+ },
+ {
+  "id": "mcp-and-apis",
+  "topic": "MCP and APIs",
+  "title": "MCP vs API: Simplifying AI Agent Integration with External Data",
+  "video": "7j1t3UZA1TY"
+ },
+ {
+  "id": "ai-agents",
+  "topic": "AI agents",
+  "title": "What are AI Agents?",
+  "video": "F8NKVhkZZWI"
+ },
+ {
+  "id": "business-workflows",
+  "topic": "Business workflows",
+  "title": "Building AI Agents for Real-World Problems & Workflows",
+  "video": "4Vg2aVtrX8k"
+ },
+ {
+  "id": "agent-skills",
+  "topic": "Agent skills",
+  "title": "What AI Agent Skills Are and How They Work",
+  "video": "Lg-meK5IU8Q"
+ },
+ {
+  "id": "memory",
+  "topic": "Memory",
+  "title": "The Four Types of Memory Every AI Agent Needs",
+  "video": "BacJ6sEhqMo"
+ },
+ {
+  "id": "reasoning-models",
+  "topic": "Reasoning models",
+  "title": "What Are Large Reasoning Models?",
+  "video": "enLbj0igyx4"
+ },
+ {
+  "id": "complete-ai-systems",
+  "topic": "Complete AI systems",
+  "title": "What Is an AI Stack?",
+  "video": "RRKwmeyIc24"
+ },
+ {
+  "id": "prompt-injection",
+  "topic": "Prompt injection",
+  "title": "What Is a Prompt Injection Attack?",
+  "video": "jrHRe9lSqqA"
+ },
+ {
+  "id": "benchmarks",
+  "topic": "Benchmarks",
+  "title": "What are Large Language Model Benchmarks?",
+  "video": "kDY4TodQwbg"
+ },
+ {
+  "id": "evaluating-ai-outputs",
+  "topic": "Evaluating AI outputs",
+  "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+  "video": "trfUBIDeI1Y"
+ },
+ {
+  "id": "explainability",
+  "topic": "Explainability",
+  "title": "What is Explainable AI?",
+  "video": "jFHPEQi55Ko"
+ },
+ {
+  "id": "synthetic-data",
+  "topic": "Synthetic data",
+  "title": "What is Synthetic Data?",
+  "video": "HIusawrGBN4"
+ },
+ {
+  "id": "selecting-business-applications",
+  "topic": "Selecting business applications",
+  "title": "Select the right AI use case for your business",
+  "video": "C1ecR-sIE1A"
+ }
+]

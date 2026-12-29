@@ -1,0 +1,20 @@
+{
+ "id": "retrieval-augmented-generation-rag",
+ "q": "How does RAG keep answers up to date without retraining the model?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "The trick is you leave the model alone and just swap the paperwork. Put the new version in the folder it can search, and next time somebody asks, the system goes and grabs that page before answering. It's like letting someone check the handbook instead of memorising it."
+  },
+  {
+   "kind": "wrong",
+   "text": "When a new document is added to the content store, the model absorbs it into its parameters right away. That is a much smaller step than a full retraining, so it can happen every day. By the time a user asks, the model already knows the new facts and answers from memory.",
+   "error": "Says new documents change the model's parameters, when they are only retrieved and put into the prompt."
+  },
+  {
+   "kind": "partial",
+   "text": "You only have to update the content store. If a policy changes, you put the new version in and take the old one out, and you do not touch the model. That is much cheaper and quicker than training it again every time something is new.",
+   "missing": "it is retrieved when a question is asked"
+  }
+ ]
+}

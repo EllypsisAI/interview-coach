@@ -1,0 +1,20 @@
+{
+ "id": "prompt-versus-context-engineering",
+ "q": "How does prompt engineering differ from context engineering?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "So prompt engineering is basically how you phrase the ask, like giving it a role or a couple of examples. Context engineering is the bigger job around that: making sure it also has the right files, its memory and the tools it needs when it runs."
+  },
+  {
+   "kind": "wrong",
+   "text": "Prompt engineering is how you phrase the instruction to the model. Context engineering goes a step further and retrains the model on your company's documents, so the knowledge ends up stored inside it. After that, the model no longer needs those documents when it answers.",
+   "error": "Context engineering retrains the model on company documents."
+  },
+  {
+   "kind": "partial",
+   "text": "Prompt engineering is about how you phrase things. You might tell the model to act as an accountant, show it two examples and ask for a short answer. Context engineering is a different and broader discipline, and today people talk about it more and more.",
+   "missing": "Context engineering is about supplying the wider information and tools the model needs"
+  }
+ ]
+}

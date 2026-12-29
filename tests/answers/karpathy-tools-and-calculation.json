@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-tools-and-calculation",
+ "q": "How would you get an AI to add up 500 expense lines reliably?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "I'd tell it to do the sum in Python and actually run it. If it just works it out in its head, so to speak, it can slip somewhere, and with that many numbers you'd never notice. Then I'd have a quick look at the script too."
+  },
+  {
+   "kind": "wrong",
+   "text": "I would ask it to add the lines directly and to explain its total in words. A language model does arithmetic in the same exact way as a calculator, so large sums are no problem. If the explanation is clear and complete, the total can be used in the accounts.",
+   "error": "A language model does arithmetic as exactly as a calculator."
+  },
+  {
+   "kind": "partial",
+   "text": "I would upload the list and ask the AI to write a small Python program that adds up the amounts. Then I would have it run the program and give me the total. I would also read through the code to see that every line is included.",
+   "missing": "the model's own arithmetic can make mistakes"
+  }
+ ]
+}

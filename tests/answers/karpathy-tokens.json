@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-tokens",
+ "q": "Why can a model miscount the letters in a word?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "So the word doesn't reach it letter by letter, it comes in as a couple of chunks. It can't just look at the r's like we do. On top of that, counting isn't its thing, it tries to do it in one go. Put those together and you get the wrong number."
+  },
+  {
+   "kind": "wrong",
+   "text": "The model reads a word one letter at a time, just as we do, so it sees every letter clearly. The trouble is only with counting. It loses track of the total because it tries to do the count too quickly, which is why long words are the hardest.",
+   "error": "The model reads words one letter at a time and sees every letter."
+  },
+  {
+   "kind": "partial",
+   "text": "It comes down to how the text goes in. The word is cut into chunks called tokens before the model gets it, so the model never really looks at the separate letters. It only has the chunks to work with, and the letters are hidden inside them.",
+   "missing": "models are also weak at counting"
+  }
+ ]
+}

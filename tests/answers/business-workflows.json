@@ -1,0 +1,20 @@
+{
+ "id": "business-workflows",
+ "q": "Which invoices should an AI agent send to a person?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "I'd let it deal with the boring ones by itself, where everything lines up with the order. But if something's off, like there's no order number or the price isn't what we agreed, then it should stop and put that one on somebody's desk."
+  },
+  {
+   "kind": "wrong",
+   "text": "The agent should send the ordinary invoices to a person, since those make up most of the volume and most of the money. The exceptions, such as missing data or amounts that do not match, are better left to the agent, because it can reason about them and settle them alone.",
+   "error": "It reverses the split: exceptions should go to a person and normal invoices to the agent."
+  },
+  {
+   "kind": "partial",
+   "text": "The ones that look wrong should go to a person. That could be an invoice where a field is empty, or where the amount doesn't match the purchase order. Those are the difficult cases, and somebody in finance needs to look at them before anything gets paid.",
+   "missing": "Normal invoices that pass the checks can be handled by the agent"
+  }
+ ]
+}

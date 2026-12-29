@@ -1,0 +1,20 @@
+{
+ "id": "tool-calling",
+ "q": "Who actually runs the tool in traditional tool calling, and what does the model do?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "The model never touches the tool, really. It looks at what you asked and what's on the list and goes, okay, use the weather one, for Miami. Then your own app makes that call and hands the number back, and the model turns it into a reply."
+  },
+  {
+   "kind": "wrong",
+   "text": "In the traditional setup the model does both jobs. It reads the question, picks the right tool from the list, connects to the API and runs the call on its own servers. The application only sends the question and shows the finished answer to the user.",
+   "error": "The model itself runs the tool call."
+  },
+  {
+   "kind": "partial",
+   "text": "The model gets the question together with a list of tools, and each one has a name and a description. It reads those and works out which tool fits, for example a weather service. Once the result is there, it writes the final answer for the user.",
+   "missing": "The application runs the tool, not the model"
+  }
+ ]
+}

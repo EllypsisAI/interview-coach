@@ -1,0 +1,20 @@
+{
+ "id": "transformers",
+ "q": "Why do transformers train faster than recurrent neural networks?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "The old ones are like reading with your finger on the line, you can't do word ten before word nine. Transformers don't have to queue like that. Thanks to attention they can crunch lots of pieces side by side, so you get through the training data way quicker."
+  },
+  {
+   "kind": "wrong",
+   "text": "Transformers are faster because they handle the text strictly one word at a time, so every step is small and cheap. Recurrent networks try to process the whole sequence at once, which is heavy. Attention then keeps the transformer focused on the current word, and that shortens training.",
+   "error": "Says transformers work one word at a time and recurrent networks all at once, when it is the other way round."
+  },
+  {
+   "kind": "partial",
+   "text": "A recurrent network has to go through the words in order, so each step waits for the one before it. On long texts that makes training slow. Transformers are a different design built around something called attention, and they get through training a lot quicker.",
+   "missing": "transformers can process in parallel"
+  }
+ ]
+}

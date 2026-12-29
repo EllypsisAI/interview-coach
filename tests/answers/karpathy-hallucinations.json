@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-hallucinations",
+ "q": "Why does a model invent an answer when it doesn't know?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "All the sample replies it learned from sounded sure of themselves, so it talks that way too, even when it's got nothing. And it isn't looking anything up. It's just putting down whatever words would normally come next, true or not."
+  },
+  {
+   "kind": "wrong",
+   "text": "The model checks each fact against a store of saved web pages before it answers. When two pages disagree, it has to choose one, and sometimes it picks the wrong page. So an invented answer is really a copying error from a poor source, which it then repeats with confidence.",
+   "error": "The model checks facts against stored web pages before answering."
+  },
+  {
+   "kind": "partial",
+   "text": "It comes from the training examples. In those, a question about a person always got a clear and confident answer, because the human writer knew it or had looked it up. The model copies that style, so it also sounds confident about someone it has never heard of.",
+   "missing": "it produces likely words without checking the facts"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "evaluating-ai-outputs",
+ "q": "How would you check an AI judge that keeps choosing the first of two reports?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Easy test: flip them round. Put report B on top and run it again. If the judge now goes for B, just because B is sitting in the first spot, then it isn't really reading for quality, it just likes whatever comes first."
+  },
+  {
+   "kind": "wrong",
+   "text": "I'd swap the two reports and run the judge again. If it picks the first position again after the swap, that shows it is consistent, so I can trust that it's judging the quality of the reports and not where they happen to be placed.",
+   "error": "Claims that picking the first position again proves the judge is reliable; it actually shows position bias."
+  },
+  {
+   "kind": "partial",
+   "text": "I'd run the same comparison one more time, but with the reports in the opposite order, so the one that was first is now second. That's a quick and cheap check, and you can do it for a whole batch of reports, not just one pair.",
+   "missing": "If it still picks the first position, it is biased by position rather than judging quality"
+  }
+ ]
+}

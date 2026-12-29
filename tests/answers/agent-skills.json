@@ -1,0 +1,20 @@
+{
+ "id": "agent-skills",
+ "q": "Why does an agent not load all its skills in full at the start?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Imagine you've got a hundred of them. If it read every page up front, there'd be no room left for your actual question. So it just skims the titles and the short blurbs, and when something you ask fits one, then it opens that one properly."
+  },
+  {
+   "kind": "wrong",
+   "text": "The agent has limited working space, so skills are built into the model's weights through training. At the start it already knows every skill in full, and the files are only a backup for people to read. That is why nothing needs to be loaded into the context window.",
+   "error": "Skills are trained into the model's weights and never loaded as files."
+  },
+  {
+   "kind": "partial",
+   "text": "An agent can have hundreds of skills, and each one can have long instructions, scripts and templates. The model can only hold a limited amount of text at one time. If you put all of it in at the start, you would use up that space before the user asks anything.",
+   "missing": "It starts with names and descriptions and loads the rest when needed"
+  }
+ ]
+}

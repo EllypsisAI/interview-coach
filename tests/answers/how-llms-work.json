@@ -1,0 +1,20 @@
+{
+ "id": "how-llms-work",
+ "q": "How does a model learn to predict the next word?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "So basically it plays a guessing game. You hide the next word, it has a go, and early on it says something silly. Then you see how far off it was, and the numbers inside the model get nudged a little. Do that a huge number of times and it gets good."
+  },
+  {
+   "kind": "wrong",
+   "text": "During training the model saves the sentences it reads in a large internal library. When it sees the start of a new sentence, it searches that library for the closest match and returns the word that followed. More text means more stored examples, so its predictions improve.",
+   "error": "Says the model stores sentences and looks them up, when it really learns by adjusting its parameters."
+  },
+  {
+   "kind": "partial",
+   "text": "It gets shown a lot of text and has to guess which word comes next. In the beginning the guesses are pretty much random. Each guess is held up against the word that was actually there, and after many rounds the sentences start to make sense.",
+   "missing": "it adjusts its internal parameters to reduce the error"
+  }
+ ]
+}

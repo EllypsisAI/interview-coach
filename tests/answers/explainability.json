@@ -1,0 +1,20 @@
+{
+ "id": "explainability",
+ "q": "What should an auditor see when AI flags a payment as suspicious?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Not just a red light. I'd want it to say, look, it was mostly the odd location, and the amount played a smaller part. Then the auditor knows what set it off and which bit mattered most, and can go and check exactly that."
+  },
+  {
+   "kind": "wrong",
+   "text": "The auditor should see the model's overall accuracy. If the screen says the model is right ninety-eight percent of the time, that explains why this particular payment was flagged, and the auditor has what's needed to decide whether to look into it further.",
+   "error": "Claims the overall accuracy rate explains why this payment was flagged; the auditor needs the factors behind this decision."
+  },
+  {
+   "kind": "partial",
+   "text": "The auditor should see the reasons for that specific payment, not just a warning. For example, the screen could list that the amount and the location were what set off the flag. Then the auditor has somewhere to start when looking into it.",
+   "missing": "How much each factor influenced the decision"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-reinforcement-learning",
+ "q": "How does reinforcement learning differ from learning from expert examples?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "One is copying, the other is practising. With the expert stuff, someone's already solved it and the model mimics how they did it. With reinforcement learning it only gets the problem, has loads of goes at it, and whatever got the right result is what it learns from."
+  },
+  {
+   "kind": "wrong",
+   "text": "In both cases the model copies people. With expert examples it studies a few finished solutions. In reinforcement learning, experts write out thousands of detailed solutions, one for each problem, and the model repeats them until it knows them by heart. The difference is mainly the number of examples.",
+   "error": "In reinforcement learning, experts write the solutions that the model copies."
+  },
+  {
+   "kind": "partial",
+   "text": "When a model learns from expert examples, people have already written out full solutions, and the model is trained to imitate how they solved the problems. It is like reading worked examples in a textbook. Reinforcement learning is a later stage of training that comes after this one.",
+   "missing": "with reinforcement learning it finds what works through its own trial and error"
+  }
+ ]
+}

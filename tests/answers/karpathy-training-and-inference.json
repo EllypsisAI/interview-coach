@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-training-and-inference",
+ "q": "What is the difference between training and inference?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Training is when they build it: it guesses the next word piece loads of times and the internal settings get nudged until the guesses are good. Inference is me using the finished thing. Nothing inside gets nudged any more, it just writes with what it has."
+  },
+  {
+   "kind": "wrong",
+   "text": "Training is the first period, when the model learns from internet text. Inference is what happens when people use it, and there the learning simply goes on. Each question you ask adjusts the parameters a little, so the model gets steadily better as you chat with it.",
+   "error": "The parameters keep being adjusted during inference, while people use the model."
+  },
+  {
+   "kind": "partial",
+   "text": "Training is the expensive part, where the model goes through enormous amounts of text and tries to predict the next token. Its parameters are adjusted again and again until the predictions get better. That can take months on thousands of computers. Inference is the other stage, and it comes later.",
+   "missing": "inference uses the model with its parameters fixed"
+  }
+ ]
+}

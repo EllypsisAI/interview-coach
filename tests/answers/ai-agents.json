@@ -1,0 +1,20 @@
+{
+ "id": "ai-agents",
+ "q": "What is the difference between a fixed AI system and an agent?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "It's about who's steering. In the first one, somebody like me has already laid the track, so it always goes and checks that one database. With an agent, the language model is steering: it figures out what to do next and can switch if something doesn't work."
+  },
+  {
+   "kind": "wrong",
+   "text": "The difference is the use of outside data. A fixed AI system has only the language model and what it learned in training. As soon as you connect that model to a database, it becomes an agent, even if a programmer has decided exactly which search it runs each time.",
+   "error": "Connecting a model to a database makes it an agent, even when a person has fixed the path."
+  },
+  {
+   "kind": "partial",
+   "text": "In a fixed system, a developer has decided the route beforehand. For example, it always searches the vacation database, so if you ask about the weather it fails. An agent is more flexible than that and can cope with a much wider range of questions.",
+   "missing": "In an agent the language model decides the steps"
+  }
+ ]
+}

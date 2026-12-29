@@ -1,0 +1,20 @@
+{
+ "id": "complete-ai-systems",
+ "q": "Why would an accounting assistant need a data layer as well as a strong model?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Well, the model may be clever, but it's never seen this client's books, and it has no clue what was posted last week. So you need something that looks up the right ledger or contract and puts it in front of the model when you ask."
+  },
+  {
+   "kind": "wrong",
+   "text": "The model hasn't seen the client's books, since it learned mostly from public text. The data layer solves that by retraining the model on the client's files each time something is added, so the figures become part of the model itself and it remembers them from then on.",
+   "error": "Claims the data layer retrains the model on the files; it actually looks up information and hands it to the model at question time."
+  },
+  {
+   "kind": "partial",
+   "text": "A strong model has mostly learned from public text. It has never seen this particular client's ledger, contracts or last month's postings. So if you ask it about those figures, it can't really know the answer, no matter how advanced the model is.",
+   "missing": "The data layer finds that information and gives it to the model when it is needed"
+  }
+ ]
+}

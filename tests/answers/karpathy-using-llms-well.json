@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-using-llms-well",
+ "q": "Who is responsible if a financial report drafted by AI contains an error?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "That's on me if I'm the one handing it in. The AI just gave me a draft. It gets things wrong now and then, sometimes really basic stuff, so I should've gone through the numbers before sending it. You can't blame the software for that."
+  },
+  {
+   "kind": "wrong",
+   "text": "The company that built the AI is responsible, because its model produced the wrong figure. The accountant only passed on the output and could not know how the model reached it. As long as the accountant used a well-known model, the report counts as checked by the provider.",
+   "error": "Responsibility lies with the AI company, when it lies with the person who uses the work."
+  },
+  {
+   "kind": "partial",
+   "text": "The accountant who delivers the report is responsible, not the AI. The model is only a tool, like a spreadsheet, and a tool cannot own the result. When your name is on a report, the content is yours, whichever program you used to write the first version.",
+   "missing": "that person must check the AI's work because it can be wrong"
+  }
+ ]
+}

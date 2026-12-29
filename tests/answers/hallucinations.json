@@ -1,0 +1,20 @@
+{
+ "id": "hallucinations",
+ "q": "Would you use a high or low temperature to summarise a financial report, and why?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Definitely low. That setting is like a creativity dial, and here I don't want creative, I want it to stick to what's in the report. Turn it up and the wording gets more varied and surprising, and that's when it starts inventing stuff. I'd still check the numbers though."
+  },
+  {
+   "kind": "wrong",
+   "text": "I would use a high temperature. A higher setting makes the model consider more possible answers before it chooses one, so the result is more thoroughly tested. A low setting locks it to its first idea, and that increases the risk of a wrong figure in the summary.",
+   "error": "Says a high temperature makes the output more reliable, when it makes it more random and raises the risk of hallucination."
+  },
+  {
+   "kind": "partial",
+   "text": "I would go for a low temperature. A summary of a financial report is not a creative writing task. People will use it to make decisions, so it has to be close to the source, and I would also ask someone to compare the key figures with the report.",
+   "missing": "low temperature means less randomness, so less risk of hallucination"
+  }
+ ]
+}

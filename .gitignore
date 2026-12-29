@@ -1,0 +1,6 @@
+knowledge/transcripts/
+interviews/
+__pycache__/
+.DS_Store
+.env*
+.vercel/

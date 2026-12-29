@@ -1,0 +1,20 @@
+{
+ "id": "synthetic-data",
+ "q": "Why might a bank train a fraud model on synthetic transactions?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Mostly because you can't just hand out people's real bank records, they're private. And if you make the payments up yourself, you can have as many as you like, and you already know which ones are the dodgy ones, so the model gets loads of clear examples."
+  },
+  {
+   "kind": "wrong",
+   "text": "Real bank records are private, so they're hard to use. Synthetic transactions get around that, and they have another advantage: they cover every kind of fraud that can happen in real life, including types nobody has seen yet, so the model is ready for all of them.",
+   "error": "Claims synthetic data covers all possible fraud, including unseen types; it often misses unexpected real-world events."
+  },
+  {
+   "kind": "partial",
+   "text": "The main reason is privacy. Real transactions show what customers buy and where, and that's confidential, so the bank can't freely use them to build a model. Synthetic transactions look similar but don't come from real purchases, so they're easier to work with.",
+   "missing": "Synthetic data can be made in large amounts with clear labels, such as fraud or not fraud"
+  }
+ ]
+}

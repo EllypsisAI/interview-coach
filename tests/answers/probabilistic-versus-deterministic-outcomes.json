@@ -1,0 +1,20 @@
+{
+ "id": "probabilistic-versus-deterministic-outcomes",
+ "q": "Why can an AI agent give two different answers to the same request?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Well, underneath it's a language model, and that doesn't have one locked-in reply. It has a bunch of options, some more likely than others, and it sort of draws one. Usually you'd get approve, but now and then the draw lands on deny instead."
+  },
+  {
+   "kind": "wrong",
+   "text": "An agent runs on a language model, and the model retrains itself on every request it receives. So after the first run its weights have already changed. When you send the identical request again, you are really asking a slightly different model, and that explains the different answer.",
+   "error": "The model retrains and changes its weights with every request, which is why answers differ."
+  },
+  {
+   "kind": "partial",
+   "text": "It's because an agent is different from a rules engine. With a rule, somebody wrote the conditions down, so you know what you get. An agent has a goal and works out its own steps, so you can't count on getting the same decision each time.",
+   "missing": "The underlying language model works with probabilities over possible answers"
+  }
+ ]
+}

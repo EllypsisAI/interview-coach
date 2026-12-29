@@ -1,0 +1,20 @@
+{
+ "id": "vector-databases",
+ "q": "Should a company move its general ledger from SQL to a vector database?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Nah, I'd leave the ledger where it is. It's neat rows and columns, accounts and exact amounts, so ordinary tables are perfect. But I'd happily put a vector one next to it for the messy stuff, like finding contracts or emails that are about the same thing."
+  },
+  {
+   "kind": "wrong",
+   "text": "Yes, I would move it. A vector database handles billions of records and answers very quickly, so it is better suited for exact balances than an SQL table. Because all the data is stored as numbers, it is also the natural place for accounting figures and for calculating totals.",
+   "error": "Says a vector database is better than SQL for exact ledger balances, when it is built for finding similar items."
+  },
+  {
+   "kind": "partial",
+   "text": "No, I would not do that. The general ledger is structured data, with accounts, dates and exact amounts in rows and columns, and SQL tables are made for exactly that. Moving it would be a big and risky project without any clear benefit for the finance team.",
+   "missing": "a vector database can be used alongside it for similarity search"
+  }
+ ]
+}

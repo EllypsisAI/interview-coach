@@ -1,0 +1,20 @@
+{
+ "id": "ai-machine-learning-and-generative-ai",
+ "q": "How could machine learning help an auditor find suspicious payments?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "You'd feed it loads of old transactions so it gets a feel for what's usual, like typical amounts, suppliers and dates. Then when something odd turns up, say a huge transfer on a Sunday, it stands out and gets flagged. It isn't proof of fraud, but the auditor knows where to look."
+  },
+  {
+   "kind": "wrong",
+   "text": "With machine learning, the auditor first writes down every rule for what counts as suspicious, such as amounts over a limit. The system then applies exactly those rules to all payments and lists the ones that break them. That makes it fast and covers the whole population, not a sample.",
+   "error": "Says machine learning applies rules written by the auditor, when it learns the pattern from data itself."
+  },
+  {
+   "kind": "partial",
+   "text": "It can go through every single payment, not just a sample, and pull out the ones that look strange compared with the rest. The auditor then gets a short list to follow up on, and that saves a lot of time compared with reading everything by hand.",
+   "missing": "it learns the normal pattern from data"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "karpathy-training-data",
+ "q": "Why might a model give a weak analysis of a small Danish market?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "Well, it mostly read English web pages, so a niche market in Denmark barely shows up in what it learned. And stuff it only came across once or twice, it remembers badly. So it might sound sure, but really it's guessing at parts of it."
+  },
+  {
+   "kind": "wrong",
+   "text": "The model has read everything ever published about that market, because training takes in the complete internet with nothing left out. A weak analysis therefore comes from a badly written question. With a better prompt, the model would bring out all the market facts it has stored.",
+   "error": "The model was trained on the complete internet with nothing left out, so it already has all the facts about the market."
+  },
+  {
+   "kind": "partial",
+   "text": "Training text is collected from the web and then filtered, and the developer can choose to keep mostly English pages. So there was probably not much written about a small Danish market in the text that this model was trained on.",
+   "missing": "things seen rarely are remembered less reliably, so it may guess"
+  }
+ ]
+}

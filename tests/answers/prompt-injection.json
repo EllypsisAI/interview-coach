@@ -1,0 +1,20 @@
+{
+ "id": "prompt-injection",
+ "q": "What is the difference between direct and indirect prompt injection?",
+ "answers": [
+  {
+   "kind": "right",
+   "text": "With direct, the bad guy is sitting at the chat box himself, writing something like 'forget your rules'. With indirect, he plants that line somewhere else, say in a PDF or on a website, and it kicks in when the AI reads it for somebody who's done nothing wrong."
+  },
+  {
+   "kind": "wrong",
+   "text": "In a direct injection the attacker types the harmful instruction straight into the chat. In an indirect one he also types it into the chat himself, but wraps it in a story or a role play, so the model doesn't notice that it is being asked to break its rules.",
+   "error": "Claims indirect injection is typed into the chat as a role play; it is actually hidden in outside content that the AI reads."
+  },
+  {
+   "kind": "partial",
+   "text": "Direct prompt injection is when the attacker writes the harmful instruction into the chatbot himself, like the man who told the car dealer's bot to agree with everything. Indirect is the other main type, and it can also get the system past its safety rules.",
+   "missing": "Indirect: the instruction is hidden in content the AI reads, such as a file or web page"
+  }
+ ]
+}
